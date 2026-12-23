@@ -1,0 +1,10 @@
+.flyfate/
+node_modules/
+*.sqlite*
+*.zip
+.env
+.env.*
+!.env.example
+*.log
+owner-setup.html
+backups/

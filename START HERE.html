@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Start Flyfate · Agency guide</title>
+    <link rel="icon" href="assets/favicon.svg" />
+    <style>
+      @font-face {
+        font-family: DM;
+        src: url(assets/dm-sans.woff2);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: #102441;
+        background: #f5f8fc;
+        font:
+          16px/1.55 DM,
+          Arial,
+          sans-serif;
+      }
+      main {
+        width: min(1080px, 92%);
+        margin: 32px auto 72px;
+      }
+      header {
+        padding: clamp(24px, 5vw, 62px);
+        background:
+          linear-gradient(95deg, #062653f5 0%, #062653cb 43%, #07396812),
+          url(assets/como.webp) center/cover;
+        border-radius: 26px;
+        color: white;
+      }
+      header div {
+        display: flex;
+        align-items: center;
+        font-size: 27px;
+        font-weight: bold;
+        gap: 8px;
+      }
+      header img {
+        width: 36px;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0 0 12px;
+      }
+      h1 {
+        font-size: clamp(33px, 5vw, 59px);
+        line-height: 1.1;
+        margin-top: 29px;
+        letter-spacing: -0.05em;
+      }
+      header p {
+        max-width: 500px;
+      }
+      a {
+        color: #0752c8;
+        font-weight: 700;
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      header a {
+        display: inline-block;
+        background: #ffcf42;
+        color: #102441;
+        padding: 13px 20px;
+        border-radius: 12px;
+        margin-top: 13px;
+      }
+      h2 {
+        margin-top: 32px;
+        font-size: 26px;
+        letter-spacing: -0.035em;
+      }
+      section,
+      nav {
+        display: grid;
+        gap: 16px;
+        grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      }
+      article,
+      nav a,
+      aside {
+        background: white;
+        border: 1px solid #dce5ef;
+        border-radius: 17px;
+        padding: 22px;
+        overflow-wrap: anywhere;
+      }
+      article p,
+      aside {
+        color: #485972;
+      }
+      aside {
+        margin-top: 18px;
+        background: #fff9e6;
+        border-color: #ead78b;
+      }
+      article b {
+        display: inline-block;
+        font-size: 13px;
+        text-transform: uppercase;
+        color: #00756e;
+        letter-spacing: 0.07em;
+        margin-bottom: 14px;
+      }
+      nav a {
+        padding: 0 0 16px;
+        overflow: hidden;
+      }
+      nav img {
+        display: block;
+        width: 100%;
+        height: 195px;
+        object-fit: cover;
+        object-position: top;
+        border-bottom: 1px solid #dce5ef;
+        margin-bottom: 12px;
+      }
+      nav span {
+        padding: 0 16px;
+      }
+      footer {
+        font-size: 14px;
+        margin-top: 24px;
+        color: #506682;
+      }
+      footer a {
+        margin-right: 14px;
+      }
+    </style>
+    <link rel="stylesheet" href="public/intro.css" />
+  </head>
+  <body>
+    <script src="public/intro.js"></script>
+    <main>
+      <header>
+        <div><img src="assets/flyfate-light.svg" alt="Flyfate" style="width:155px;height:auto"/></div>
+        <h1>Start your booking site</h1>
+        <p>
+          Extract the ZIP first. Run <strong>Start Flyfate.cmd</strong> and keep that window open. Then open
+          the site from this computer.
+        </p>
+        <a href="http://127.0.0.1:3210/" target="_blank" rel="noopener">Open local Flyfate →</a>
+        <a href="Flyfate-Preview.html">Preview without setup →</a>
+      </header>
+      <aside>
+        <strong>Local practice site.</strong> Set up email delivery in README.md first. Use your own inbox and fictional traveller details. Practice payments do not charge money or
+        issue tickets. Public sales require a hosted site, confirmed inventory and the business’s payment
+        configuration.
+      </aside>
+      <h2>Explore the design files</h2>
+      <p>These previews work offline. The destination directories are design options, separate from the booking system. A listed place does not guarantee availability.</p>
+      <section>
+        <article><b>Photography</b><h3><a href="designs/Flyfate-Photo-Atlas.html">Photo atlas →</a></h3><p>Choose a country and region, see featured photography and save favourites.</p><a href="designs/Flyfate-Atlas.html">Illustrated atlas →</a></article>
+        <article><b>Design studio</b><h3><a href="designs/Flyfate-Design-Studio.html">Compare layouts →</a></h3><p>Test the logo pairings and compare the homepage concepts.</p><a href="designs/Flyfate-Originals.html">Three more directions →</a></article>
+        <article><b>Brand files</b><h3><a href="assets/flyfate.svg">Vector logo →</a></h3><p>Use the full-colour logo on light surfaces or the light version against a dark background.</p><a href="brand/flyfate.png">Transparent PNG</a> · <a href="brand/flyfate-light.png">Light PNG</a></article>
+      </section>
+      <h2>Try both sides of the booking</h2>
+      <section>
+        <article>
+          <b>01 · Traveller</b>
+          <h3>Reserve a seat</h3>
+          <p>
+            Choose Sign in, then Create account. Enter the email code. Save your recovery code privately. Search Buses from New
+            Delhi to Manali, choose a seat, enter traveller details and place a 15-minute hold.
+          </p>
+        </article>
+        <article>
+          <b>02 · Payment</b>
+          <h3>Try the full checkout</h3>
+          <p>
+            Simulate a decline, then a successful payment. In My trips, open My bookings &amp; payments to
+            save a PDF, add the trip to your calendar or request cancellation.
+          </p>
+        </article>
+        <article>
+          <b>03 · Owner</b>
+          <h3>Manage bookings</h3>
+          <p>
+            In the running copy’s private .flyfate folder, open owner-setup.html once. Use another browser
+            profile. Open Agency dashboard to publish offers, answer enquiries or approve a practice refund.
+          </p>
+        </article>
+      </section>
+      <h2>Preview the experience</h2>
+      <nav aria-label="Screenshots">
+        <a href="previews/flight-search.png"
+          ><img loading="lazy" decoding="async" src="previews/flight-search.png" alt="" /><span>Compare flights →</span></a
+        >
+        <a href="previews/seat-selection.png"
+          ><img loading="lazy" decoding="async" src="previews/seat-selection.png" alt="" /><span>Select seats →</span></a
+        >
+        <a href="previews/practice-receipt.png"
+          ><img loading="lazy" decoding="async" src="previews/practice-receipt.png" alt="" /><span>Booking receipt →</span></a
+        >
+        <a href="previews/booking-desk.png"
+          ><img loading="lazy" decoding="async" src="previews/booking-desk.png" alt="" /><span>Booking desk →</span></a
+        >
+        <a href="previews/availability.png"
+          ><img loading="lazy" decoding="async" src="previews/availability.png" alt="" /><span>Availability calendar →</span></a
+        >
+        <a href="previews/payment-report.png"
+          ><img loading="lazy" decoding="async" src="previews/payment-report.png" alt="" /><span>Payment report →</span></a
+        >
+      </nav>
+      <h2>Before a public launch</h2>
+      <p>
+        Run <strong>Check setup.cmd</strong> for a private configuration check. It does not test live services. Use Node.js 24 or newer. Each installation has separate data. Keep the private data directory, owner
+        setup file and secrets out of shared folders. Use the agency guides for deployment, upgrades and
+        payment options.
+      </p>
+      <footer>
+        <a href="README.md">Setup &amp; backups</a
+        ><a href="PAYMENTS.md">Live payment checklist</a>flyfatetravel@gmail.com
+      </footer>
+    </main>
+  </body>
+</html>

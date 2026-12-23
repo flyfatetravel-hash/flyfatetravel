@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Explore destinations, compare flights, hotels, trains, buses and cabs, and plan your next journey with Flyfate Travel Agency."
+    />
+    <title>Flyfate — Plan your next trip</title>
+    <link rel="icon" href="assets/favicon.svg" />
+    <link rel="preload" as="font" type="font/woff2" href="assets/dm-sans.woff2" crossorigin />
+    <link rel="preload" as="image" href="assets/como.webp" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="agency.css" />
+    <link rel="stylesheet" href="public/shop.css" />
+    <link rel="stylesheet" href="public/intro.css" />
+    <link rel="preload" href="public/intro.js" as="script" fetchpriority="high" />
+    <script src="assets/icons.js" defer></script>
+    <script src="config.js" defer></script>
+    <script src="data.js" defer></script>
+    <script src="account.js" defer></script>
+    <script src="public/search.js" defer></script>
+    <script src="public/checkout.js" defer></script>
+    <script src="public/operations.js" defer></script>
+    <script src="public/desk.js" defer></script>
+    <script src="public/store.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body id="home">
+    <script src="public/intro.js"></script>
+    <a href="#search" class="skip">Skip to trip search</a>
+    <div class="backdrop" aria-hidden="true">
+      <img fetchpriority="high" alt="" src="assets/como.webp" id="scene" />
+    </div>
+    <header>
+      <div class="wrap topbar">
+        <a class="logo" href="#home" aria-label="Flyfate home"
+          ><img class="wordmark" src="assets/flyfate.svg" alt="Flyfate" /><img
+            class="wordmark inverse"
+            src="assets/flyfate-light.svg"
+            alt="Flyfate"
+        /></a>
+        <nav id="nav" aria-label="Main">
+          <a class="current" href="#home">Explore</a>
+          <a href="#destinations">Destinations</a>
+          <a href="#journeys">Holidays</a>
+          <button data-action="status">Track a trip</button>
+          <button data-action="forex">Currency</button>
+          <button data-action="support">Support</button>
+        </nav>
+        <div class="actions">
+          <button id="theme" class="circle" aria-label="Switch to dark mode" data-icon="moon"></button>
+          <button class="circle" id="activity" data-action="updates" aria-label="Booking updates" hidden>
+            <i data-icon="bell"></i><span hidden></span>
+          </button>
+          <button data-action="trips" class="trips">
+            <i data-icon="luggage"></i>My trips<span hidden id="count"></span>
+          </button>
+          <button data-action="account" id="sign-in"><i data-icon="user-round"></i>Sign in</button>
+          <button
+            id="menu"
+            class="circle"
+            aria-label="Toggle navigation"
+            aria-expanded="false"
+            aria-controls="nav"
+            data-icon="menu"
+          ></button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap" id="landing">
+      <section class="hero" aria-roledescription="carousel" aria-label="Featured destinations">
+        <div class="copy">
+          <h1>Where to <em>next?</em></h1>
+          <p>Compare flights, hotels and rides.</p>
+        </div>
+        <div class="slidenav">
+          <div class="slide-index">
+            <span id="slide-number" aria-hidden="true">01</span>
+            <div role="group" aria-label="Choose a destination photo" id="dots"></div>
+            <span id="slide-total" aria-hidden="true"></span>
+          </div>
+          <div class="location">
+            <span aria-live="polite"
+              ><i data-icon="map-pin"></i><span id="caption">Lake Como, Italy</span></span
+            >
+            <button
+              class="circle"
+              aria-label="Previous destination"
+              id="prev"
+              data-icon="chevron-left"
+            ></button>
+            <button class="circle" aria-label="Next destination" id="next" data-icon="chevron-right"></button>
+          </div>
+        </div>
+      </section>
+      <section id="search" aria-label="Plan a trip">
+        <div class="search-top">
+          <div id="tabs" role="group" aria-label="Travel service"></div>
+          <div id="options"></div>
+        </div>
+        <div id="fields"></div>
+        <div id="popup" hidden></div>
+      </section>
+      <section id="trip-hub" hidden aria-label="Your trip shortcuts"></section>
+      <section class="block" id="agency-deals" hidden></section>
+      <section class="block" id="destinations">
+        <div class="section-heading">
+          <h2>Popular destinations</h2>
+          <button class="link" id="viewAll" aria-expanded="false" aria-controls="gallery">
+            View all <i data-icon="arrow-right"></i>
+          </button>
+        </div>
+        <div id="gallery"></div>
+      </section>
+      <section class="block" id="journeys">
+        <div class="section-heading">
+          <h2>Holiday itineraries</h2>
+          <div id="region-filters" class="pills" role="group" aria-label="Filter holidays"></div>
+        </div>
+        <div id="itineraries"></div>
+      </section>
+      <section class="block" id="routes">
+        <div class="section-heading">
+          <h2>Popular routes</h2>
+          <button class="link" data-action="status">Travel status <i data-icon="arrow-right"></i></button>
+        </div>
+        <div id="route-list"></div>
+      </section>
+      <section class="block tailor">
+        <div>
+          <span>Custom holidays</span>
+          <h2>Have a trip in mind?</h2>
+          <p>Share your dates, destination and budget. We’ll put together an itinerary for your group.</p>
+          <button class="primary" data-action="custom">
+            Plan my holiday <i data-icon="arrow-right"></i>
+          </button>
+        </div>
+      </section>
+      <section class="block steps">
+        <h2>How to book with Flyfate</h2>
+        <div class="step-list">
+          <article>
+            <i data-icon="compass"></i>
+            <div>
+              <h3>Explore your options</h3>
+              <p>Compare routes, prices and travel dates, or browse our holiday itineraries.</p>
+            </div>
+          </article>
+          <article>
+            <i data-icon="heart"></i>
+            <div>
+              <h3>Review your trip</h3>
+              <p>Check the full price and cancellation terms before placing a 15-minute hold.</p>
+            </div>
+          </article>
+          <article>
+            <i data-icon="headset"></i>
+            <div>
+              <h3>Keep track of bookings</h3>
+              <p>
+                Open My bookings for payment updates, service details, cancellation requests and receipts.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section class="block help" id="help">
+        <div>
+          <h2>How can we help?</h2>
+          <p>Find answers or send an enquiry to Flyfate.</p>
+          <button class="primary" data-action="support"><i data-icon="headset"></i>Trip support</button>
+        </div>
+        <div id="faq"></div>
+      </section>
+    </main>
+    <main class="wrap" id="detail-page" hidden></main>
+    <main class="wrap" id="shop-page" tabindex="-1" hidden></main>
+    <footer>
+      <div class="wrap">
+        <div class="footer-row">
+          <a class="logo" href="#home"
+            ><img class="wordmark" src="assets/flyfate-light.svg" alt="Flyfate"
+          /></a>
+          <button data-action="trips">My trips</button>
+          <button data-action="status">Travel status</button>
+          <button data-action="forex">Forex &amp; transfers</button>
+          <button data-action="support">Support</button>
+          <button data-action="settings"><i data-icon="settings"></i>Settings</button>
+        </div>
+        <div class="contact-row">
+          <a id="contact-email"></a><a href="#bookings">My bookings</a
+          ><button data-action="account" id="foot-account">Sign in</button
+          ><button data-action="requests">My enquiries</button
+          ><button data-action="privacy">Privacy &amp; terms</button>
+        </div>
+        <div class="fineprint">
+          <span>© <span id="year"></span> Flyfate Travel Agency</span
+          ><span id="footer-mode">Sample fares and schedules · Confirm availability with Flyfate</span>
+        </div>
+      </div>
+    </footer>
+    <dialog aria-labelledby="dialog-title">
+      <div class="dialog-head">
+        <h2 id="dialog-title"></h2>
+        <button aria-label="Close" class="circle" data-icon="x" id="close"></button>
+      </div>
+      <div id="content"></div>
+      <div role="status" id="notice" hidden></div>
+    </dialog>
+    <div role="status" id="toast" hidden></div>
+    <noscript>Please enable JavaScript to search routes and plan a trip.</noscript>
+  </body>
+</html>
