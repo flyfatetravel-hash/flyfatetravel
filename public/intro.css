@@ -1,0 +1,126 @@
+#takeoff {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  background: #082e37;
+  animation: ff-reveal 1160ms both;
+}
+#takeoff svg {
+  width: clamp(80px, 8vw, 115px);
+  animation: depart 1160ms both;
+}
+#takeoff circle {
+  transform-origin: 13px 11px;
+  animation: dawn 560ms cubic-bezier(0.21, 0.9, 0.21, 1) both;
+}
+#takeoff path {
+  animation: unfold 530ms cubic-bezier(0.21, 0.9, 0.21, 1) both;
+}
+#takeoff path:last-child {
+  animation-delay: 80ms;
+}
+@keyframes dawn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.5);
+  }
+}
+@keyframes unfold {
+  from {
+    opacity: 0;
+    transform: translate(-22px, 10px);
+  }
+}
+@keyframes depart {
+  0%,
+  64% {
+    transform: none;
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(36px, -18px);
+  }
+}
+@keyframes ff-reveal {
+  0%,
+  68% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@media (prefers-reduced-motion: reduce), print {
+  #takeoff {
+    display: none !important;
+  }
+}
+@media (hover: none) {
+  .card-main:hover img,
+  .holiday-card:hover img {
+    transform: none;
+  }
+  .location > span,
+  .save,
+  dialog::backdrop {
+    backdrop-filter: none;
+  }
+}
+@media (max-width: 700px) {
+  #popup input,
+  dialog input:not([type="checkbox"]),
+  dialog select,
+  dialog textarea {
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #shop-page:not([hidden]) .shop-top,
+  dialog[open] .dialog-head,
+  #popup:not([hidden]) {
+    animation: ff-enter 0.19s ease-out both;
+  }
+  @keyframes ff-enter {
+    from {
+      opacity: 0;
+      transform: translateY(5px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+#frame-rate {
+  position: fixed;
+  bottom: 12px;
+  left: 12px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: #071d38;
+  color: #fff;
+  z-index: 2000;
+  pointer-events: none;
+  font: 600 12px monospace;
+}
+@media print {
+  #frame-rate {
+    display: none;
+  }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  #popup {
+    max-height: 80dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  dialog {
+    max-height: 94dvh;
+  }
+}

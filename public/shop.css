@@ -1,0 +1,1776 @@
+/* Booking and operations pages */
+#shop-page {
+  padding: 121px 0 76px;
+  min-height: 79vh;
+  outline: none;
+  overflow-wrap: anywhere;
+}
+#shop-page *,
+.deal-grid * {
+  min-width: 0;
+}
+#shop-page h1 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(30px, 3.1vw, 46px);
+  line-height: 1.13;
+  letter-spacing: -0.046em;
+  color: var(--text);
+}
+#shop-page h2 {
+  font-size: clamp(20px, 1.8vw, 26px);
+  letter-spacing: -0.034em;
+}
+#shop-page h3,
+.deal-card h3 {
+  font-size: 19px;
+}
+#shop-page small,
+.deal-card p {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+#shop-page .good {
+  color: var(--good);
+}
+#shop-page :is(.primary, .secondary, .link),
+dialog a.secondary,
+#agency-deals .link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: normal;
+  text-align: center;
+  flex-shrink: 0;
+}
+#shop-page :is(.primary, .secondary) {
+  min-height: 44px;
+  padding: 12px 17px;
+}
+#shop-page .link {
+  font-size: 14px;
+}
+#shop-page .row,
+.deal-grid .row {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.shop-title,
+.shop-actions,
+.outbound,
+.booking-tools,
+.fare-meta,
+.shop-note,
+.shop-steps,
+.shop-steps li,
+.quote-heading,
+.timer-box,
+.seat-key,
+.seat-key span,
+.desk-reload {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.shop-actions,
+.shop-title,
+.booking-tools,
+.outbound,
+.seat-key,
+.desk-reload {
+  flex-wrap: wrap;
+}
+.shop-title,
+.outbound,
+.booking-tools,
+.fare-meta {
+  justify-content: space-between;
+}
+.shop-title > div:first-child {
+  flex: 1 1 260px;
+}
+.shop-title {
+  margin-top: 14px;
+}
+.shop-title p {
+  margin-top: 7px;
+  font-size: 16px;
+}
+.shop-top {
+  margin-bottom: 24px;
+}
+.shop-load {
+  padding: 16vh 0;
+  text-align: center;
+}
+.shop-note {
+  background: var(--soft);
+  border-radius: 13px;
+  padding: 14px 18px;
+  font-size: 14px;
+  margin-bottom: 22px;
+}
+.shop-note svg {
+  color: var(--blue);
+}
+.shop-icon {
+  width: 44px;
+  height: 44px;
+  background: var(--soft);
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  color: var(--blue);
+  font-size: 18px;
+  flex: none;
+}
+.shop-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 99px;
+  background: var(--soft);
+  color: var(--blue);
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 730;
+  line-height: 1.35;
+  max-width: 100%;
+}
+.shop-pill.ok {
+  background: color-mix(in srgb, var(--good) 10%, var(--surface));
+  color: var(--good);
+}
+.shop-pill.warn {
+  background: color-mix(in srgb, var(--bad) 9%, var(--surface));
+  color: var(--bad);
+}
+.shop-panel,
+.deal-card {
+  background: var(--surface);
+  padding: clamp(18px, 2vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: 0 4px 16px #09285806;
+}
+.shop-panel h2 + *,
+.shop-panel p + p,
+.shop-panel h3 + p,
+.shop-panel .shop-icon + h3 {
+  margin-top: 10px;
+}
+.shop-panel :is(p, h2) + h3 {
+  margin-top: 20px;
+}
+.shop-panel p {
+  line-height: 1.68;
+}
+.shop-stack,
+.shop-cols,
+.field-pair,
+.result-grid,
+.filters form,
+.filters fieldset,
+.deal-grid,
+.shop-metrics {
+  display: grid;
+  gap: 18px;
+  align-content: start;
+}
+.shop-stack > * {
+  margin-top: 0 !important;
+}
+.shop-cols {
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 34%);
+  align-items: start;
+  gap: 26px;
+}
+.shop-side {
+  position: sticky;
+  top: 20px;
+}
+.shop-side:has(.quote-image) {
+  overflow: hidden;
+}
+.shop-side:has(form),
+#publish-form .shop-side {
+  position: static;
+}
+.field-pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+}
+.shop-panel :is(input, textarea, select) {
+  font-weight: 500;
+  font-size: 15px;
+}
+.shop-panel input:read-only:not([type="checkbox"], [type="range"]) {
+  background: var(--page);
+  color: var(--muted);
+}
+label.check-line:not(.switch) {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+  font-weight: 540;
+}
+.check-line input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  margin: 2px 0 0;
+  accent-color: var(--button);
+}
+.shop-empty {
+  padding: 58px 22px;
+  text-align: center;
+}
+.shop-empty > .icon {
+  color: var(--blue);
+  width: 43px;
+  height: 43px;
+  margin-bottom: 14px;
+}
+.shop-empty p {
+  max-width: 480px;
+  margin: 12px auto 22px;
+}
+.shop-empty .shop-actions {
+  justify-content: center;
+}
+.shop-cover,
+.quote-image,
+.fare-photo,
+.deal-card > div:first-child {
+  overflow: hidden;
+  border-radius: 18px;
+  position: relative;
+  background: var(--soft);
+}
+.shop-cover {
+  height: clamp(240px, 28vw, 420px);
+}
+.shop-cover img,
+.quote-image img,
+.fare-photo img,
+.deal-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.shop-cover span,
+.quote-image span,
+#shop-page .fare-photo small,
+.deal-card .shop-pill {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  background: #001731bd;
+  color: white;
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+.deal-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 22px 0;
+}
+.deal-card {
+  display: block;
+  padding: 0;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.deal-card > div:first-child {
+  border-radius: 0;
+  height: clamp(160px, 15vw, 215px);
+}
+.deal-card .shop-pill {
+  bottom: auto;
+  top: 16px;
+  font-size: 13px;
+}
+.deal-card section {
+  padding: 18px;
+}
+.deal-card p {
+  margin: 6px 0;
+}
+.deal-card .row {
+  margin-top: 15px;
+  border-top: 1px solid var(--line);
+  padding-top: 13px;
+}
+.deal-card b {
+  font-size: 19px;
+}
+.deal-card .icon {
+  color: var(--blue);
+}
+.deal-card:hover,
+.booking-card:hover,
+.desk-item:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+  border-color: color-mix(in srgb, var(--line), var(--blue) 50%);
+}
+#agency-deals > .row {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+/* Search */
+.result-grid {
+  grid-template-columns: minmax(224px, 23%) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.outbound {
+  margin-bottom: 20px;
+}
+.filters,
+.assist {
+  padding: 20px;
+}
+.filters summary {
+  justify-content: flex-start;
+  gap: 9px;
+}
+.filters summary svg:last-child {
+  margin-left: auto;
+}
+.filters[open] summary svg:last-child {
+  transform: rotate(180deg);
+}
+#shop-page details[open] svg:first-child {
+  transform: none;
+}
+.filters form,
+.filters fieldset {
+  gap: 13px;
+}
+.filters form {
+  padding-top: 18px;
+}
+.filters fieldset {
+  padding: 16px 0 4px;
+  border: none;
+  border-top: 1px solid var(--line);
+  margin: 0;
+}
+.filters legend {
+  float: left;
+  padding: 0;
+  font-weight: 730;
+  margin: 0;
+}
+.filters output {
+  font-size: 18px;
+  letter-spacing: -0.04em;
+}
+.filters input[type="range"] {
+  accent-color: var(--button);
+  padding: 0;
+  cursor: pointer;
+  margin: 0;
+}
+.assist {
+  margin-top: 18px;
+}
+.assist p {
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+.day-strip {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(78px, 1fr));
+  gap: 6px;
+  overflow: auto;
+  scrollbar-width: thin;
+  padding: 3px;
+}
+.day-strip button {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 4px;
+  font-weight: 720;
+  flex-direction: column;
+  gap: 1px;
+  font-size: 15px;
+}
+.day-strip span {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 550;
+}
+.day-strip button[aria-pressed="true"] {
+  background: var(--button);
+  border-color: var(--button);
+  color: white;
+}
+.day-strip [aria-pressed="true"] span {
+  color: white;
+}
+.day-strip button:hover {
+  border-color: var(--blue);
+}
+.fare-meta {
+  margin: 22px 0 16px;
+  flex-wrap: wrap;
+}
+.fare-meta:first-child {
+  margin-top: 0;
+}
+.fare-meta select {
+  max-width: 100%;
+  width: auto;
+  font-size: 14px;
+  padding: 10px 13px;
+}
+.fare-card {
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(180px, 25%);
+  overflow: hidden;
+}
+.visual-fare {
+  grid-template-columns: minmax(150px, 26%) minmax(0, 1fr) minmax(166px, 24%);
+}
+.fare-card:hover {
+  box-shadow: var(--shadow);
+}
+.fare-photo {
+  border-radius: 0;
+  min-height: 212px;
+}
+.fare-photo img {
+  position: absolute;
+  inset: 0;
+}
+.fare-main,
+.fare-pay {
+  padding: clamp(16px, 1.7vw, 26px);
+}
+.fare-main {
+  display: grid;
+  align-content: center;
+  gap: 11px;
+}
+.fare-main p {
+  font-size: 14px;
+  line-height: 1.55;
+  margin: 0 !important;
+}
+.fare-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.fare-brand p {
+  margin-top: 3px !important;
+}
+.fare-brand .shop-pill {
+  margin-left: auto;
+  flex: none;
+}
+.fare-brand h3 {
+  font-size: 18px;
+}
+.fare-tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.fare-tags:empty {
+  display: none;
+}
+.fare-tags span {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--page);
+  border: 1px solid var(--line);
+  padding: 4px 8px;
+  border-radius: 7px;
+}
+.fare-main details {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.fare-main summary {
+  justify-content: flex-start;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--blue);
+}
+.fare-main summary:after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border: solid;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg) translateY(-2px);
+}
+.fare-main details[open] summary:after {
+  transform: rotate(225deg);
+}
+.fare-main details p {
+  margin-top: 10px !important;
+}
+.fare-pay {
+  border-left: 1px dashed var(--line);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  text-align: center;
+}
+.fare-pay .primary {
+  width: 100%;
+  font-size: 14px;
+}
+.fare-pay small,
+.cost-list small,
+.desk-item small {
+  display: block;
+}
+.fare-pay div b,
+.shop-amount {
+  font-size: clamp(22px, 1.8vw, 29px);
+  font-weight: 790;
+  letter-spacing: -0.045em;
+  line-height: 1.3;
+}
+.leg-time {
+  display: grid;
+  grid-template-columns: 1fr 1.45fr 1fr;
+  gap: 15px;
+  align-items: center;
+  padding: 6px 0;
+}
+.leg-time b {
+  display: block;
+  font-size: clamp(22px, 2vw, 29px);
+  letter-spacing: -0.045em;
+  line-height: 1.3;
+}
+.leg-time sup {
+  color: var(--blue);
+  font-size: 12px;
+  letter-spacing: normal;
+}
+.leg-time span {
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 14px;
+}
+.leg-time > div:last-child {
+  text-align: right;
+}
+.leg-line {
+  text-align: center;
+}
+.leg-line div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--blue);
+  margin: 3px 0;
+}
+.leg-line div:before,
+.leg-line div:after {
+  content: "";
+  background: var(--line);
+  height: 1px;
+  flex: 1;
+}
+.leg-line div svg {
+  width: 16px;
+  height: 16px;
+}
+.leg-line small {
+  display: block;
+  font-size: 12px !important;
+}
+/* Checkout */
+.shop-steps,
+.timeline ol,
+.people-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.shop-steps {
+  flex-wrap: wrap;
+}
+.shop-steps li {
+  font-size: 14px;
+  gap: 8px;
+  font-weight: 650;
+  color: var(--muted);
+}
+.shop-steps li + li:before {
+  content: "";
+  width: 26px;
+  height: 1px;
+  background: var(--line);
+}
+.shop-steps li span {
+  width: 29px;
+  height: 29px;
+  display: grid;
+  place-items: center;
+  border-radius: 100%;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.shop-steps .reached {
+  color: var(--blue);
+}
+.shop-steps .reached span {
+  background: var(--button);
+  color: white;
+  border: 0;
+}
+.quote-image {
+  height: clamp(138px, 12vw, 190px);
+  border-radius: 13px;
+}
+.quote-heading {
+  margin: 18px 0 12px;
+  color: var(--blue);
+}
+.quote-heading h2 {
+  color: var(--text);
+  font-size: 21px !important;
+}
+.total-panel p {
+  font-size: 14px;
+  margin: 4px 0 !important;
+}
+.cost-list {
+  display: grid;
+  margin-top: 14px;
+}
+.cost-list > div,
+.shop-data > div,
+.people-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 13px 0;
+  gap: 12px;
+  border-top: 1px solid var(--line);
+}
+.cost-list > div {
+  font-size: 14px;
+}
+.cost-list > div:last-child {
+  font-size: 16px;
+  border-top: 1px dashed var(--line);
+  padding-bottom: 6px;
+}
+.cost-list strong {
+  flex-shrink: 0;
+}
+.timer-box {
+  padding: 15px 17px;
+  border-radius: 12px;
+  background: var(--soft);
+  color: var(--blue);
+  font-weight: 700;
+}
+.timer-box strong {
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+  margin-left: auto;
+}
+.shop-data {
+  margin: 0;
+  font-size: 14px;
+}
+.shop-data > div {
+  padding: 10px 0;
+}
+.shop-data dt {
+  color: var(--muted);
+}
+.shop-data dd {
+  font-weight: 690;
+  margin: 0;
+  text-align: right;
+}
+.people-list {
+  margin-top: 12px;
+}
+.people-list li {
+  font-weight: 660;
+}
+.payment-box .bad,
+.shop-panel button.bad {
+  min-height: 42px;
+  color: var(--bad);
+  font-size: 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+#pay-booking {
+  font-size: 17px !important;
+}
+.timeline ol {
+  padding: 10px 0 0 16px;
+}
+.timeline li {
+  border-left: 1px solid var(--line);
+  padding: 0 0 22px 20px;
+  position: relative;
+}
+.timeline li:last-child {
+  border-color: transparent;
+  padding-bottom: 0;
+}
+.timeline li:before {
+  position: absolute;
+  content: "";
+  top: 6px;
+  left: -6px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--blue);
+  box-shadow: 0 0 0 4px var(--soft);
+}
+.timeline small {
+  margin-left: 10px;
+}
+.timeline p {
+  font-size: 14px;
+  margin-top: 5px;
+}
+.seat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr) 0.6fr repeat(2, 1fr);
+  gap: 9px;
+  width: min(100%, 320px);
+  background: var(--page);
+  border-radius: 32px 32px 16px 16px;
+  margin: 20px auto;
+  padding: 18px;
+  border: 1px solid var(--line);
+}
+.seat-grid div {
+  grid-column: 1/-1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px dashed var(--line);
+  padding: 0 10px 12px;
+  color: var(--muted);
+}
+.bus-seat,
+.seat-key span:before {
+  height: 43px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  border-bottom-width: 4px;
+  background: var(--surface);
+  font-weight: 670;
+}
+.bus-seat:nth-of-type(4n + 3) {
+  grid-column: 4;
+}
+.bus-seat:hover:not(:disabled) {
+  border-color: var(--blue);
+}
+.bus-seat[aria-pressed="true"],
+.seat-key span:nth-child(2):before {
+  background: var(--button);
+  border-color: var(--button);
+  color: white;
+}
+.bus-seat:disabled,
+.seat-key span:last-child:before {
+  background: var(--line);
+  opacity: 1;
+  color: var(--muted);
+  text-decoration: line-through;
+}
+.seat-key {
+  justify-content: center;
+}
+.seat-key span {
+  font-size: 13px;
+  gap: 6px;
+}
+.seat-key span:before {
+  content: "";
+  width: 17px;
+  height: 16px;
+  display: inline-block;
+  border-radius: 5px;
+}
+.receipt-brand {
+  display: none;
+}
+/* Trips and booking desk */
+.booking-tools {
+  margin: 26px 0 18px;
+}
+.booking-tools input[type="search"] {
+  width: min(100%, 315px);
+}
+.booking-card,
+.desk-item,
+.desk-offer {
+  display: grid;
+  grid-template-columns: 142px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 22px;
+  padding: 16px;
+}
+.booking-card img,
+.desk-offer img {
+  width: 100%;
+  height: 117px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+.booking-card .shop-actions,
+.desk-offer .shop-actions {
+  gap: 6px;
+}
+.booking-card h3,
+.desk-offer h3 {
+  margin: 9px 0 3px;
+}
+.booking-card > div:last-child,
+.desk-offer > div:last-child {
+  display: grid;
+  justify-items: end;
+  gap: 10px;
+}
+.booking-card strong {
+  font-size: 22px;
+  letter-spacing: -0.04em;
+}
+.shop-metrics {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.shop-metrics strong {
+  font-size: clamp(23px, 2vw, 32px);
+  letter-spacing: -0.04em;
+}
+.desk-item {
+  grid-template-columns: 1.1fr 1.5fr 1fr 0.7fr 20px;
+  gap: 15px;
+}
+.desk-item small {
+  font-size: 12px !important;
+  margin-top: 3px;
+}
+.desk-item > b {
+  text-align: right;
+}
+.desk-item svg {
+  color: var(--blue);
+}
+.desk-reload {
+  margin-bottom: 14px;
+}
+#desk-list {
+  gap: 10px;
+}
+#agency-action {
+  border-color: var(--blue);
+}
+#shop-page [aria-busy="true"] {
+  cursor: progress;
+}
+#shop-page .shop-stack .multiline,
+#shop-page .multiline {
+  white-space: pre-line;
+}
+#shop-page .shop-note p {
+  margin-top: 4px;
+}
+
+#shop-page details.filters {
+  padding: 20px;
+}
+@media (max-width: 1100px) {
+  .result-grid {
+    gap: 18px;
+  }
+  .fare-brand {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .visual-fare {
+    grid-template-columns: 1fr 1fr;
+  }
+  .visual-fare .fare-photo {
+    grid-column: 1/-1;
+    min-height: 180px;
+  }
+  .visual-fare .fare-pay {
+    justify-self: stretch;
+  }
+  .shop-cols {
+    gap: 18px;
+  }
+  .shop-steps li + li:before {
+    width: 12px;
+  }
+}
+@media (max-width: 990px) {
+  #shop-page {
+    padding-top: 100px;
+  }
+  .shop-cols {
+    grid-template-columns: minmax(0, 1fr) minmax(275px, 36%);
+  }
+  .shop-panel {
+    padding: 18px;
+  }
+  .fare-card {
+    padding: 0;
+  }
+  .shop-metrics {
+    grid-template-columns: 1fr 1fr;
+  }
+  .field-pair {
+    grid-template-columns: 1fr;
+  }
+  .desk-item {
+    grid-template-columns: 1fr 1fr;
+  }
+  .desk-item svg {
+    display: none;
+  }
+  .desk-offer {
+    grid-template-columns: 110px minmax(0, 1fr);
+  }
+  .desk-offer > div:last-child {
+    grid-column: 1/-1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 900px) {
+  .result-grid {
+    grid-template-columns: 1fr;
+  }
+  .assist {
+    display: none;
+  }
+  #shop-page details.filters {
+    padding: 13px 18px;
+  }
+  .filters form {
+    grid-template-columns: 1fr 1fr;
+  }
+  .visual-fare {
+    grid-template-columns: minmax(140px, 24%) 1fr minmax(160px, 24%);
+  }
+  .visual-fare .fare-photo {
+    grid-column: auto;
+  }
+  .booking-tools input[type="search"] {
+    width: 100%;
+  }
+  .shop-cols {
+    grid-template-columns: 1fr;
+  }
+  .shop-side {
+    position: static;
+  }
+  .checkout-cols .shop-side {
+    grid-row: 1;
+  }
+  .checkout-cols .quote-image {
+    height: 155px;
+  }
+  .field-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .deal-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 700px) {
+  #shop-page {
+    padding: 88px 0 45px;
+  }
+  #shop-page h1 {
+    font-size: 29px;
+  }
+  #shop-page h3 {
+    font-size: 17px;
+  }
+  #shop-page .primary,
+  #shop-page .secondary {
+    font-size: 14px;
+    min-height: 42px;
+    padding: 11px 14px;
+  }
+  #shop-page .shop-top {
+    margin-bottom: 18px;
+  }
+  .shop-title {
+    margin-top: 9px;
+  }
+  .shop-title p {
+    font-size: 14px;
+  }
+  .shop-title .shop-actions {
+    width: 100%;
+    gap: 8px;
+  }
+  .shop-note {
+    font-size: 13px;
+    margin-bottom: 16px;
+    align-items: flex-start;
+    padding: 12px 14px;
+  }
+  .shop-stack,
+  .result-grid,
+  .shop-cols {
+    gap: 14px;
+  }
+  .shop-panel {
+    border-radius: 16px;
+    padding: 16px;
+  }
+  .shop-empty {
+    padding: 35px 16px;
+  }
+  .shop-steps,
+  .shop-steps li {
+    gap: 6px;
+  }
+  .shop-steps li {
+    font-size: 12px;
+  }
+  .shop-steps li span {
+    width: 22px;
+    height: 22px;
+  }
+  .shop-steps li + li:before {
+    width: 8px;
+  }
+  .shop-actions {
+    gap: 9px;
+  }
+  .shop-actions .link {
+    font-size: 13px;
+  }
+  .field-pair,
+  .filters form,
+  .deal-grid {
+    grid-template-columns: 1fr;
+  }
+  .deal-grid {
+    gap: 14px;
+  }
+  .deal-card > div:first-child {
+    height: 180px;
+  }
+  .fare-meta {
+    margin: 14px 0;
+  }
+  .fare-meta select {
+    max-width: 52%;
+    font-size: 13px;
+    padding: 9px 7px;
+  }
+  .fare-card {
+    grid-template-columns: 1fr;
+    padding: 0;
+  }
+  .visual-fare .fare-photo {
+    min-height: 160px;
+  }
+  .fare-brand .shop-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+  }
+  .fare-brand > .shop-pill {
+    font-size: 11px;
+  }
+  .leg-time {
+    gap: 6px;
+    grid-template-columns: 1fr 1.25fr 1fr;
+  }
+  .fare-pay {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    text-align: left;
+    border-top: 1px dashed var(--line);
+    border-left: none;
+  }
+  .fare-pay .primary {
+    grid-row: 1;
+    grid-column: 2;
+  }
+  .fare-pay > div {
+    grid-row: 1;
+    grid-column: 1;
+  }
+  .fare-pay .link {
+    justify-self: center;
+    font-size: 13px !important;
+    padding: 5px;
+  }
+  .fare-pay > .link:last-child {
+    grid-column: 2;
+  }
+  .fare-pay > .bad + small {
+    grid-column: 1/-1;
+  }
+  .day-strip button {
+    padding: 9px 0;
+    font-size: 14px;
+  }
+  .day-strip {
+    grid-template-columns: repeat(7, minmax(70px, 1fr));
+  }
+  .booking-card,
+  .desk-offer {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .booking-card img,
+  .desk-offer img {
+    height: 128px;
+  }
+  .booking-card > div:last-child {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  .booking-card > div:last-child,
+  .desk-offer > div:last-child {
+    border-top: 1px solid var(--line);
+    padding-top: 12px;
+  }
+  .shop-metrics {
+    gap: 10px;
+  }
+  .shop-metrics strong {
+    font-size: 20px;
+  }
+  .shop-metrics p {
+    font-size: 13px;
+  }
+  .shop-metrics > div {
+    padding: 13px;
+  }
+  .desk-item {
+    font-size: 14px;
+  }
+  .booking-tools {
+    margin: 16px 0;
+  }
+  .booking-tools .pills {
+    gap: 5px;
+  }
+  .booking-tools .pills button {
+    padding: 7px 10px;
+    font-size: 13px;
+  }
+  .timeline small {
+    display: block;
+    margin: 2px 0 0;
+  }
+  #shop-page label input,
+  #shop-page textarea {
+    font-size: 16px;
+  }
+}
+@media (max-width: 400px) {
+  .shop-steps li + li:before {
+    display: none;
+  }
+  .shop-steps li {
+    font-size: 11px;
+  }
+  .shop-steps {
+    justify-content: space-between;
+    width: 100%;
+  }
+  .fare-pay .primary {
+    padding-inline: 8px !important;
+    font-size: 13px !important;
+  }
+  .fare-pay .primary svg {
+    display: none;
+  }
+  .seat-key span {
+    font-size: 11px;
+  }
+}
+@media print {
+  @page {
+    margin: 13mm;
+  }
+  body:has(.booking-cols):not(:has(dialog[open])) {
+    background: white;
+    color: #10233a;
+    --surface: white;
+    --text: #10233a;
+    --line: #cfd8e4;
+    --muted: #394e62;
+    --soft: #eff4fb;
+    --blue: #1252b9;
+    --good: #04604e;
+    --bad: #a6271b;
+    color-scheme: light;
+  }
+  body:has(.booking-cols):not(:has(dialog[open]))
+    :is(
+      header,
+      footer,
+      .backdrop,
+      .skip,
+      button,
+      .shop-steps,
+      a,
+      .no-print,
+      .quote-image,
+      .timeline,
+      #toast,
+      .shop-note svg
+    ) {
+    display: none !important;
+  }
+  body:has(.booking-cols):not(:has(dialog[open])) #shop-page {
+    padding: 0;
+    width: 100%;
+    font-size: 10pt;
+  }
+  .booking-cols,
+  .booking-cols .shop-stack {
+    display: block;
+  }
+  .booking-cols .shop-panel {
+    break-inside: avoid;
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 10px;
+    box-shadow: none;
+  }
+  .booking-cols .shop-side {
+    position: static;
+  }
+  .booking-cols .shop-data > div,
+  .booking-cols .cost-list > div,
+  .people-list li {
+    padding: 4px 0;
+  }
+  .booking-cols .shop-actions {
+    margin-bottom: 6px;
+  }
+  .booking-cols .shop-panel p,
+  .booking-cols .shop-panel small {
+    font-size: 10pt !important;
+  }
+  #shop-page .booking-cols h2 {
+    font-size: 14pt !important;
+    margin: 5px 0;
+  }
+  .receipt-brand {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #00756e;
+    margin: 0 0 12px;
+  }
+  .booking-cols .quote-heading {
+    margin: 0 0 5px;
+  }
+}
+
+/* Availability and operations */
+.calendar-prices {
+  display: grid;
+  gap: 5px;
+}
+.calendar-prices button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  gap: 6px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 10px;
+}
+.calendar-prices button[aria-pressed="true"],
+.calendar-day[aria-pressed="true"] {
+  background: var(--soft);
+  border-color: var(--blue);
+  color: var(--blue);
+}
+.calendar-prices button:hover:not(:disabled),
+.calendar-day:hover:not(:disabled) {
+  border-color: var(--blue);
+}
+.calendar-prices button b {
+  text-align: right;
+}
+.calendar-month {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  text-align: center;
+  margin: 20px 0;
+}
+.calendar-day {
+  flex-direction: column;
+  gap: 2px;
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 9px 3px;
+  font-size: 13px;
+  min-height: 83px;
+}
+.calendar-day span {
+  font-weight: 750;
+  font-size: 16px;
+}
+.calendar-day.closed,
+.calendar-day.outside {
+  background: var(--page);
+  color: var(--muted);
+}
+#shop-page .calendar-day.sold small {
+  color: var(--bad);
+}
+.calendar-day.adjusted:before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 6px;
+  height: 6px;
+  background: var(--blue);
+  border-radius: 50%;
+}
+.manifest article {
+  border-top: 1px solid var(--line);
+  padding: 20px 0;
+}
+.manifest article:first-of-type {
+  margin-top: 20px;
+}
+.manifest article h3 {
+  margin-right: auto;
+}
+.report-tools {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 16px 0;
+}
+.report-tools label {
+  flex: 1 1 155px;
+}
+.report-intro {
+  margin: 20px 0;
+}
+.report-list {
+  gap: 10px;
+}
+@media (max-width: 1150px) {
+  .calendar-day {
+    font-size: 12px;
+  }
+  .calendar-month {
+    gap: 4px;
+  }
+  .month-box {
+    padding: 14px;
+  }
+}
+@media (max-width: 700px) {
+  .calendar-day {
+    min-height: 57px;
+    padding: 6px 0;
+    border-radius: 9px;
+  }
+  .calendar-day b {
+    display: none;
+  }
+  .calendar-day span {
+    font-size: 14px;
+  }
+  #shop-page .calendar-day small {
+    font-size: 10px;
+  }
+  .calendar-day.adjusted:before {
+    width: 4px;
+    height: 4px;
+    right: 3px;
+    top: 3px;
+  }
+  .month-box.shop-panel {
+    padding: 10px;
+  }
+  .calendar-month {
+    margin: 14px 0;
+  }
+  .month-box .row h2 {
+    font-size: 17px !important;
+  }
+  .month-box .secondary {
+    padding-inline: 10px !important;
+  }
+}
+@media print {
+  body:has(.manifest) {
+    background: white;
+    --text: black;
+    --muted: #333;
+    --surface: white;
+  }
+  body:has(.manifest) :is(header, footer, .backdrop, .skip, button, a, dialog, #toast) {
+    display: none !important;
+  }
+  body:has(.manifest) #shop-page {
+    padding: 0;
+    width: 100%;
+    font-size: 10pt;
+  }
+  .manifest article {
+    break-inside: avoid;
+  }
+}
+
+#activity {
+  position: relative;
+  width: 35px;
+  height: 36px;
+}
+#activity > span {
+  position: absolute;
+  right: -2px;
+  top: -1px;
+  color: #17223b;
+  background: #ffcf45;
+  border: 1px solid #173248;
+  border-radius: 20px;
+  padding: 0 4px;
+  font-size: 11px;
+  font-weight: 850;
+  min-width: 17px;
+  line-height: 16px;
+}
+.activity-list {
+  display: grid;
+  gap: 7px;
+  overflow-wrap: anywhere;
+}
+.activity-entry {
+  width: 100%;
+  padding: 15px 10px;
+  text-align: left;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 20px;
+  align-items: center;
+  gap: 12px;
+  background: var(--page);
+  border: 1px solid transparent;
+  border-radius: 14px;
+}
+.activity-entry.unread {
+  background: var(--soft);
+}
+.activity-entry.unread .shop-icon {
+  background: var(--surface);
+}
+.activity-entry:hover {
+  border-color: var(--blue);
+}
+.activity-entry small,
+.activity-entry span span {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+}
+.activity-entry span span {
+  margin-top: 5px;
+  font-size: 14px;
+  color: var(--text);
+}
+dialog a.primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+@media (min-width: 991px) and (max-width: 1270px) {
+  .topbar:has(#activity:not([hidden])) .actions {
+    gap: 6px;
+  }
+  .topbar:has(#activity:not([hidden])) nav {
+    gap: 14px;
+  }
+  .topbar:has(#activity:not([hidden])) #sign-in {
+    padding: 9px 13px;
+  }
+}
+@media (min-width: 991px) and (max-width: 1100px) {
+  .topbar:has(#activity:not([hidden])) #theme {
+    display: none;
+  }
+  .topbar:has(#activity:not([hidden])) nav {
+    gap: 11px;
+  }
+}
+@media (max-width: 490px) {
+  .topbar:has(#activity:not([hidden])) .trips {
+    font-size: 0;
+    gap: 0;
+    padding: 6px;
+  }
+  .topbar:has(#activity:not([hidden])) .trips svg.icon {
+    display: block;
+    width: 19px;
+    height: 19px;
+  }
+  .topbar:has(#activity:not([hidden])) #count {
+    display: none;
+  }
+  #activity {
+    width: 28px;
+  }
+}
+@media (max-width: 365px) {
+  .topbar:has(#activity:not([hidden])) #sign-in span {
+    display: none;
+  }
+  .topbar:has(#activity:not([hidden])) #sign-in .icon {
+    display: block;
+  }
+  .topbar:has(#activity:not([hidden])) .actions {
+    gap: 4px;
+  }
+}
+
+#shop-page .day-strip small {
+  display: block;
+  min-height: 17px;
+  font-size: 12px;
+  line-height: 1.32;
+  font-weight: 700;
+  color: var(--good);
+  margin-top: 5px;
+}
+#shop-page .day-strip button[aria-pressed="true"] small {
+  color: white;
+}
+#shop-page .fare-more {
+  align-items: flex-start;
+  gap: 10px 18px;
+}
+.fare-more:empty {
+  display: none;
+}
+label.compare-toggle:not(.switch) {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 600;
+  gap: 6px;
+  align-items: center;
+}
+.compare-toggle input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+}
+#compare-bar {
+  position: sticky;
+  bottom: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 8px 32px #0c274426;
+  padding: 14px 18px;
+  margin: 16px 0 0;
+}
+#compare-count {
+  margin-right: auto;
+}
+dialog:has(#compare-table) {
+  width: min(95%, 845px);
+}
+#compare-table {
+  overflow: auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+}
+#compare-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+#compare-table th,
+#compare-table td {
+  border-bottom: 1px solid var(--line);
+  padding: 13px 15px;
+  text-align: left;
+  vertical-align: top;
+  min-width: 137px;
+  overflow-wrap: anywhere;
+}
+#compare-table th {
+  position: sticky;
+  left: 0;
+  background: var(--page);
+  color: var(--muted);
+  min-width: 94px;
+  max-width: 110px;
+  font-weight: 650;
+}
+#compare-table tr:first-child td {
+  font-size: 17px;
+  letter-spacing: -0.02em;
+  font-weight: 750;
+}
+#compare-table tr:nth-child(3) td {
+  font-size: 17px;
+  color: var(--good);
+  font-weight: 720;
+}
+#compare-table .primary {
+  padding: 10px 16px;
+}
+@media (max-width: 600px) {
+  #compare-bar {
+    gap: 10px;
+    padding: 10px;
+  }
+  #compare-bar #compare-count,
+  #compare-bar .link {
+    font-size: 12px;
+  }
+  #compare-bar .primary {
+    padding: 9px !important;
+  }
+  #compare-table th,
+  #compare-table td {
+    min-width: 112px;
+    padding: 10px 8px;
+    font-size: 13px;
+  }
+  #compare-table th {
+    min-width: 72px;
+    font-size: 12px;
+  }
+  #compare-table tr:first-child td {
+    font-size: 14px;
+  }
+  #compare-table .primary {
+    padding: 9px 13px;
+  }
+}
+
+#trip-hub {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+#trip-hub button {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 14px;
+  text-align: left;
+  border-radius: 17px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: 18px;
+}
+#trip-hub button:hover {
+  border-color: var(--blue);
+  box-shadow: var(--shadow);
+}
+#trip-hub small {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 13px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+#trip-hub button > .icon {
+  color: var(--blue);
+}
+@media (max-width: 990px) {
+  #trip-hub button {
+    padding: 12px;
+    gap: 9px;
+  }
+  #trip-hub .shop-icon {
+    width: 35px;
+    height: 35px;
+    font-size: 15px;
+  }
+}
+@media (max-width: 720px) {
+  #trip-hub {
+    grid-template-columns: 1fr;
+    gap: 0;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 17px;
+    margin-top: 18px;
+    padding: 0 14px;
+  }
+  #trip-hub button {
+    border: none;
+    padding: 13px 0;
+    gap: 12px;
+  }
+  #trip-hub button + button {
+    border-top: 1px solid var(--line);
+    border-radius: 0;
+  }
+  #trip-hub button:hover {
+    box-shadow: none;
+  }
+}
+
+#service-update {
+  margin-top: 20px;
+}
+#service-notices .shop-panel h3 {
+  margin: 14px 0 8px;
+}
+@media print {
+  body:has(.manifest) .no-print {
+    display: none !important;
+  }
+}
